@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<title>FinC</title><meta name="application-name" content="FinC"><meta name="apple-mobile-web-app-title" content="FinC"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FinC%22%2C%22short_name%22%3A%22FinC%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f2f2f7%22%2C%22theme_color%22%3A%22%23007aff%22%7D">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#000;--tx2:#8e8e93;--sep:#e5e5ea;--blue:#007aff;--c1:#cfe1ff;--fill:#e9e9ef;--sel:#e8f1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#fff;--tx2:#8e8e93;--sep:#38383a;--blue:#0a84ff;--c1:#1d3a66;--fill:#2c2c2e;--sel:#10294a}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#fff;--tx2:#8e8e93;--sep:#38383a;--blue:#0a84ff;--c1:#1d3a66;--fill:#2c2c2e;--sel:#10294a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:var(--bg);border-right:1px solid var(--sep);padding:20px 14px 40px;overflow-y:auto;height:100vh;position:sticky;top:0}
+aside h1{font-size:28px;margin:6px 8px 14px;letter-spacing:-.4px}
+.gh{font-size:13px;color:var(--tx2);margin:18px 16px 6px;text-transform:none}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.list button{display:block;width:100%;text-align:left;padding:12px 16px;position:relative;font-size:16px}
+.list button+button::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
+.list button.on{background:var(--sel);color:var(--blue);font-weight:600}
+main{padding:16px 20px 60px;max-width:980px;width:100%}
+.nav{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.menu{display:none;color:var(--blue);font-size:17px;padding:6px 0}
+h2{font-size:34px;letter-spacing:-.6px;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.fld{margin-bottom:20px}.fld:last-child{margin-bottom:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.row label,.lb{color:var(--tx2);font-size:15px}
+.lb{margin-bottom:8px}
+.box{display:flex;align-items:center;gap:4px;background:var(--fill);border-radius:10px;padding:6px 12px;color:var(--blue);font-weight:600}
+.box input{width:104px;border:0;background:none;color:inherit;font:inherit;text-align:right;outline:none;-moz-appearance:textfield}
+.box input::-webkit-outer-spin-button,.box input::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;outline:none;background:linear-gradient(to right,var(--blue) var(--p,0%),var(--fill) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.08)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px}
+.seg button{flex:1;padding:7px 4px;border-radius:7px;font-size:14px;font-weight:500}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:600}
+:root[data-theme="dark"] .seg button.on{background:#636366}
+.chart{display:flex;flex-direction:column;align-items:center}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--tx2);margin:6px 0 14px;flex-wrap:wrap;justify-content:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px}
+svg.donut{width:190px;height:190px}
+.res{width:100%;margin-top:4px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--sep);font-size:16px}
+.res div span:first-child{color:var(--tx2)}
+.res div:last-child{font-weight:700}
+.res div:last-child span:first-child{color:var(--tx)}
+.note{color:var(--tx2);font-size:13px;margin:14px 4px 0}
+.xr{display:grid;grid-template-columns:1fr 1fr 34px;gap:8px;margin-bottom:10px}
+.xr input{min-width:0;border:0;background:var(--fill);color:var(--tx);border-radius:10px;padding:10px;font:inherit;font-size:15px}
+.xr .x{background:var(--fill);border-radius:10px;color:#ff3b30;font-size:20px}
+.add{width:100%;padding:12px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;margin-top:6px}
+.gc{margin-top:16px}.gt{font-size:20px;font-weight:700;margin:0 0 8px}
+.ro{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--tx2);margin:0 0 10px}.ro b{color:var(--tx)}.ro i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px}.ro .k{color:var(--blue);font-weight:600}
+#chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;user-select:none}#chart text{fill:var(--tx2);font-size:11px;font-family:inherit}
+.exp{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.exp .add{flex:1;min-width:200px;margin:0}.add.alt{background:var(--fill);color:var(--blue)}
+.inf h4{font-size:20px;margin:22px 0 6px}.inf h4:first-child{margin-top:0}.inf p,.inf li{font-size:15px;line-height:1.5;margin:4px 0}.inf ul{padding-left:20px;margin:6px 0}.inf code{display:block;background:var(--fill);padding:12px;border-radius:10px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}.inf details{border-top:1px solid var(--sep);padding:10px 0}.inf summary{cursor:pointer;font-weight:600}.inf details p{color:var(--tx2)}
+.ro button{display:inline-flex;align-items:center;color:var(--tx2);font-size:14px;padding:2px 0}.ro button.off{opacity:.4;text-decoration:line-through}.box.ro{background:var(--fill);color:var(--tx)}.box.ro span{font-weight:600}
+.plan details{border-top:1px solid var(--sep);padding:10px 0}.plan summary{cursor:pointer;font-weight:700;font-size:18px;padding:4px 0}.tw{overflow-x:auto;margin-top:8px}.plan table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}.plan th{background:var(--sel);color:var(--tx2);font-weight:500;padding:12px 8px}.plan td{padding:12px 8px;text-align:center;border-top:1px solid var(--sep)}
+.back{display:none}
+@media (max-width:899px){
+ .app{display:block}
+ aside{position:fixed;z-index:20;top:0;left:0;bottom:0;width:min(320px,86vw);height:auto;padding-top:calc(20px + env(safe-area-inset-top,0px));transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 30px rgba(0,0,0,.25)}
+ aside.open{transform:none}
+ .back{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.35)}
+ .back.on{display:block}
+ .menu{display:block}
+ .grid{grid-template-columns:1fr}
+ main{padding:12px 14px 50px}
+ h2{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+main.aim>*:not(.nav):not(h2):not(#ai){display:none!important}#ai{display:none}main.aim #ai{display:block}.aisvg text{fill:var(--tx2);font-size:11px;font-family:inherit}#ai .res div:last-child{font-weight:400}#ai .add:disabled{opacity:.4;cursor:not-allowed}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="app">
+ <aside id="side"><h1>FinC</h1><div id="menu"></div></aside>
+ <div class="back" id="back"></div>
+ <main>
+  <div class="nav"><button class="menu" id="mbtn" aria-label="Open calculator list">‹ FinC</button></div>
+  <h2 id="title"></h2>
+  <div id="ai"></div>
+  <div class="grid">
+   <div class="card" id="form"></div>
+   <div class="card chart"><svg class="donut" viewBox="0 0 120 120" id="donut"></svg><div class="legend" id="legend"></div><div class="res" id="res"></div></div>
+  </div>
+  <div class="card gc"><h3 class="gt" id="gt">Growth</h3><div class="ro" id="ro"></div><svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Interactive growth graph"></svg><div class="legend" id="gl">Drag or hover across the graph to see values at any point. It updates as you change the inputs.</div><div class="exp"><button class="add" id="xl">Download Excel (.xlsx)</button><button class="add alt" id="cs">Download for Google Sheets (.csv)</button></div><p class="note" id="exm">Saves a Summary sheet (inputs and results) and a year-wise sheet. In Google Sheets use File › Import to open the file.</p></div>
+  <div class="card gc plan" id="plan" style="display:none"></div>
+  <div class="card gc inf" id="info"></div>
+  <p class="note" id="note"></p>
+ </main>
+</div>
+<script>
+const INR=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const F=(k,label,min,max,step,val,u)=>({k,label,min,max,step,val,u});
+const SH=(f,fn)=>({...f,show:fn});
+const RO=(k,label,val,u)=>({k,label,val,u,ro:true});
+const SEG=(k,label,seg,val,show)=>({k,label,seg,val,show});
+const out=(a,b,la,lb,lt,extra=[])=>({rows:[[la,a],[lb,b],[lt,a+b],...extra],pie:[a,b],labels:[la,lb]});
+const C=[];
+const add=(id,t,g,fields,fn,note)=>C.push({id,t,g,fields,fn,note});
+const sip=v=>{const i=Math.pow(1+v.r/100,1/12)-1,n=v.y*12;let b=0,inv=0,p=v.p;for(let m=0;m<n;m++){if(m&&m%12===0)p+=v.s||0;b=(b+p)*(1+i);inv+=p}return out(inv,b-inv,"Invested amount","Est. returns","Total value")};
+const sipF=(r,y)=>[F("p","Monthly investment",500,1000000,500,25000,"₹"),F("r","Expected return rate (p.a)",1,30,.5,r,"%"),F("y","Time period",1,40,1,y,"Yr"),F("s","Annual step-up amount (optional)",0,100000,500,0,"₹")];
+const slab=(t,s)=>{let p=0,x=0;for(const[u,r]of s){if(t>p)x+=(Math.min(t,u)-p)*r;p=u}return x};
+add("sip","SIP Calculator","Popular",sipF(12,10),sip,"Estimates assume a constant return. Actual mutual fund returns vary and are not guaranteed.");
+add("lumpsum","Lumpsum Calculator","Popular",[F("p","Total investment",5000,100000000,5000,500000,"₹"),F("r","Expected return rate (p.a)",1,30,.5,12,"%"),F("y","Time period",1,40,1,10,"Yr")],v=>{const fv=v.p*Math.pow(1+v.r/100,v.y);return out(v.p,fv-v.p,"Invested amount","Est. returns","Total value")});
+add("swp","SWP Calculator","Popular",[F("p","Total investment",100000,100000000,10000,500000,"₹"),F("w","Withdrawal per month",1000,v=>Math.min(1000000,v.p),1000,10000,"₹"),F("r","Expected return rate (p.a)",1,30,.5,8,"%"),F("y","Time period",1,40,1,5,"Yr"),F("s","Annual step-up in withdrawal (₹, optional)",0,500000,500,0,"₹")],v=>{const i=Math.pow(1+v.r/100,1/12)-1;let b=v.p,wd=0,dead=0,w=v.w;for(let m=1;m<=v.y*12;m++){if(m>1&&(m-1)%12===0)w+=v.s||0;b=b*(1+i)-w;if(b<=0){dead=m;wd+=w+b;b=0;break}wd+=w}const r=out(wd,b,"Total withdrawn","Final value","Total invested value",[]);r.rows[2]=["Total investment",v.p];if(dead)r.rows.push(["Funds run out in",Math.floor(dead/12)+"y "+dead%12+"m"]);return r},"SWP assumes withdrawals at the end of each month.");
+add("ssy","Sukanya Samriddhi Yojana Calculator","Popular",[F("d","Yearly investment",250,150000,250,10000,"₹"),F("g","Girl’s age",0,9,1,5,"Yr"),F("t","Start period",2015,2040,1,2021,""),RO("r","Latest SSY rate",8.2,"%"),F("s","Annual step-up amount (optional)",0,150000,500,0,"₹")],v=>{let b=0,d=v.d,inv=0;for(let y=1;y<=21;y++){if(y<=15){if(y>1)d=Math.min(150000,d+(v.s||0));b+=d;inv+=d}b*=1+v.r/100}const r=out(inv,b-inv,"Total investment","Total interest","Maturity value");r.rows.splice(2,0,["Maturity year",String(v.t+21)],["Girl’s age at maturity",(v.g+21)+" Yr"]);return r},"Deposits are made for 15 years; the account matures 21 years after opening. The rate is notified by the government every quarter.");
+add("mf","Mutual Fund Returns Calculator","Popular",[F("p","Total investment",1000,100000000,1000,10000000,"₹"),F("r","Expected return rate (p.a)",1,30,.5,12,"%"),F("y","Time period",1,40,1,10,"Yr")],v=>{const fv=v.p*Math.pow(1+v.r/100,v.y),g=fv-v.p,r=out(v.p,g,"Invested amount","Est. returns","Total value");r.rows.splice(2,0,["Absolute return",(g/v.p*100).toFixed(2)+"%"]);return r},"Mutual fund returns are market-linked and not guaranteed. The rate you enter is only an assumption.");
+add("ppf","PPF Calculator","Popular",[F("d","Yearly investment",500,150000,500,10000,"₹"),{...F("y","Time period (in years)",15,50,5,15,"Yr"),snap:true},RO("r","Rate of interest",7.1,"%"),F("s","Annual step-up amount (optional)",0,150000,500,0,"₹")],v=>{let b=0,d=v.d,inv=0;for(let y=1;y<=v.y;y++){if(y>1)d=Math.min(150000,d+(v.s||0));b=(b+d)*(1+v.r/100);inv+=d}return out(inv,b-inv,"Invested amount","Total interest","Maturity value")},"Assumes the deposit is made before the 5th of April each year. Minimum tenure is 15 years.");
+add("epf","EPF Calculator","Popular",[F("s","Monthly basic + DA",5000,500000,1000,50000,"₹"),F("a","Current age",18,57,1,25,"Yr"),F("e","Retirement age",58,60,1,58,"Yr"),F("h","Annual salary increase",0,20,.5,6,"%"),RO("r","EPF interest rate (p.a)",8.25,"%")],v=>{let s=v.s,b=0,inv=0,ac=0;const n=Math.max(0,(v.e-v.a))*12;for(let m=0;m<n;m++){if(m&&m%12===0){s*=1+v.h/100;b+=ac;ac=0}const c=s*.12+(s*.12-Math.min(s,15000)*.0833);inv+=c;b+=c;ac+=b*v.r/1200}b+=ac;return out(inv,b-inv,"Total contributions","Total interest","Maturity value")},"Counts 12% employee share plus 3.67% employer share going to EPF.");
+add("fd","FD Calculator","Popular",[F("p","Total investment",1000,100000000,1000,500000,"₹"),F("r","Rate of interest (p.a)",3,10,.1,6.5,"%"),F("y","Time period",1,10,1,5,"Yr")],v=>{const fv=v.p*Math.pow(1+v.r/400,4*v.y);return out(v.p,fv-v.p,"Invested amount","Total interest","Maturity value")},"Interest compounded quarterly. Bank FDs run for up to 10 years.");
+const rdv=(v,n)=>{let m=0,inv=0;for(let k=1;k<=n;k++){const p=v.p+(v.s||0)*Math.floor((k-1)/12);inv+=p;m+=p*Math.pow(1+v.r/400,4*(n-k+1)/12)}return[inv,m-inv]};
+add("rd","RD Calculator","Popular",[F("p","Monthly deposit",500,1000000,500,10000,"₹"),F("r","Rate of interest (p.a)",3,10,.1,6.5,"%"),SEG("u","Time period in",[["Years","y"],["Months","m"]],"y"),SH(F("ty","Time period",1,10,1,5,"Yr"),v=>v.u==="y"),SH(F("tm","Time period",6,120,1,60,"Mo"),v=>v.u==="m"),F("s","Annual step-up amount (optional)",0,100000,500,0,"₹")],v=>{const n=v.u==="m"?v.tm:v.ty*12,[inv,g]=rdv(v,n);return out(inv,g,"Invested amount","Total interest","Maturity value")},"Interest compounded quarterly. Bank RDs run from 6 months to 10 years.");
+add("emi","EMI Calculator","Popular",[SEG("l","Loan type",[["Home","h"],["Car","c"],["Personal","p"],["Education","e"]],"h"),F("p","Loan amount",10000,100000000,10000,1000000,"₹"),F("r","Rate of interest (p.a)",v=>({h:5,c:5,p:8,e:5})[v.l],v=>({h:15,c:20,p:30,e:16})[v.l],.1,6.5,"%"),F("y","Loan tenure",1,v=>({h:30,c:7,p:5,e:15})[v.l],1,5,"Yr")],v=>{const i=v.r/1200,n=v.y*12,e=v.p*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1),tot=e*n;const r=out(v.p,tot-v.p,"Principal amount","Total interest","Total payable");r.rows.unshift(["Monthly EMI",e]);return r},"Tenure and rate limits follow the loan type. Home loans go up to 30 years.");
+C.find(c=>c.id==="ssy").ng=true;
+const sh=n=>{const a=Math.abs(n);return"₹"+(a>=1e7?(n/1e7).toFixed(2)+" Cr":a>=1e5?(n/1e5).toFixed(2)+" L":Math.round(n).toLocaleString("en-IN"))};
+const gdef=v=>{const x=[],a=[],b=[];for(let t=0;t<=v.y;t++){const p=cur.fn({...v,y:t}).pie;x.push(t);a.push(p[0]);b.push(p[1])}const l=cur.fn(v).labels;return{x,a,b,la:l[0],lb:l[1],xt:"Year"}};
+const GEN={
+fd:v=>({...gdef(v),only:["t","a"],tn:"Maturity value"}),
+rd:v=>{const mo=v.u==="m",n=mo?v.tm:v.ty*12,x=[],a=[],b=[];for(let k=0;k<=n;k+=mo?1:12){const[i,g]=rdv(v,k);x.push(mo?k:k/12);a.push(i);b.push(g)}return{x,a,b,la:"Invested amount",lb:"Interest",xt:mo?"Month":"Year"}},
+emi:v=>{const i=v.r/1200,n=v.y*12,e=v.p*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);let bal=v.p,pp=0,ip=0;const x=[0],a=[0],d=[0];for(let m=1;m<=n;m++){const it=bal*i;ip+=it;pp+=e-it;bal-=e-it;if(m%12===0){x.push(m/12);a.push(pp);d.push(ip)}}return{x,a,b:d,la:"Principal paid",lb:"Interest paid",xt:"Year"}},
+ssy:v=>{let bal=0,dep=0,d=v.d;const x=[v.t],a=[0],b=[0];for(let y=1;y<=21;y++){if(y<=15){if(y>1)d=Math.min(150000,d+(v.s||0));bal+=d;dep+=d}bal*=1+v.r/100;x.push(v.t+y);a.push(dep);b.push(bal-dep)}return{x,a,b,la:"Total investment",lb:"Interest",xt:"Year"}},
+epf:v=>{const x=[],a=[],b=[];for(let t=0;t<=Math.max(0,v.e-v.a);t++){const p=cur.fn({...v,e:v.a+t}).pie;x.push(v.a+t);a.push(p[0]);b.push(p[1])}return{x,a,b,la:"Contributions",lb:"Interest",xt:"Age"}}
+};
+let G,hi=0;
+function chartUpdate(){G=(GEN[cur.id]||gdef)(S[cur.id]);hi=G.mk!=null?G.mk:G.x.length-1;hi=Math.min(hi,G.x.length-1);drawChart();const ng=!!cur.ng;["gt","ro","chart","gl"].forEach(i=>$(i).style.display=ng?"none":"")}
+const HID={};
+function sm(P){const n=P.length;if(n<2)return n?"M"+P[0][0]+","+P[0][1]:"";const dx=[],m=[],t=[];for(let i=0;i<n-1;i++){dx[i]=(P[i+1][0]-P[i][0])||1e-6;m[i]=(P[i+1][1]-P[i][1])/dx[i]}
+t[0]=m[0];t[n-1]=m[n-2];for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2;
+for(let i=0;i<n-1;i++){if(m[i]===0){t[i]=t[i+1]=0}else{const a=t[i]/m[i],b=t[i+1]/m[i],q=a*a+b*b;if(q>9){const k=3/Math.sqrt(q);t[i]=k*a*m[i];t[i+1]=k*b*m[i]}}}
+let d="M"+P[0][0]+","+P[0][1];for(let i=0;i<n-1;i++){const h=dx[i]/3;d+="C"+(P[i][0]+h)+","+(P[i][1]+t[i]*h)+" "+(P[i+1][0]-h)+","+(P[i+1][1]-t[i+1]*h)+" "+P[i+1][0]+","+P[i+1][1]}return d}
+function drawChart(){const n=G.x.length,svg=$("chart");if(!n){svg.innerHTML="";$("ro").innerHTML="";return}
+const st=G.st!==false,W=640,H=300,L=58,R=14,T=14,B=28,tot=G.x.map((_,i)=>st?G.a[i]+G.b[i]:Math.max(G.a[i],G.b[i])),
+LN=st?[{k:"t",n:G.tn||"Total value",c:"var(--blue)",d:tot,w:3.2},{k:"a",n:G.la,c:"#ff9f0a",d:G.a,w:2.4},{k:"b",n:G.lb,c:"#34c759",d:G.b,w:2.4}]:[{k:"b",n:G.lb,c:"var(--blue)",d:G.b,w:3.2},{k:"a",n:G.la,c:"#ff9f0a",d:G.a,w:2.4}],
+vis=LN.filter(l=>(!G.only||G.only.includes(l.k))&&!HID[l.k]),mx=Math.max(...vis.flatMap(l=>l.d),1)*1.06,X=i=>L+(n>1?i/(n-1):.5)*(W-L-R),Y=v=>T+(1-v/mx)*(H-T-B),pt=d=>d.map((v,i)=>[X(i),Y(v)]);
+let s='<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".28"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>';
+for(let k=0;k<=4;k++){const y=Y(mx*k/4);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--sep)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${sh(mx*k/4)}</text>`}
+const step=Math.ceil(n/6);for(let i=0;i<n;i+=step){const l=G.xf?G.xf(G.x[i]):G.x[i];s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${l}</text>`}
+if(vis[0])s+=`<path d="${sm(pt(vis[0].d))}L${X(n-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="url(#gr)"/>`;
+vis.forEach(l=>{s+=`<path d="${sm(pt(l.d))}" fill="none" stroke="${l.c}" stroke-width="${l.w}" stroke-linecap="round" stroke-linejoin="round"/>`});
+s+=`<line x1="${X(hi)}" x2="${X(hi)}" y1="${T}" y2="${H-B}" stroke="var(--tx2)" stroke-dasharray="4 4"/>`+vis.map(l=>`<circle cx="${X(hi)}" cy="${Y(l.d[hi])}" r="5.5" fill="#fff" stroke="${l.c}" stroke-width="3"/>`).join("");
+svg.innerHTML=s;const xl=G.xf?G.xf(G.x[hi]):G.x[hi];
+$("ro").innerHTML=`<span class="k">${G.xt} ${xl}</span>`+LN.filter(l=>!G.only||G.only.includes(l.k)).map(l=>`<button data-lk="${l.k}" class="${HID[l.k]?"off":""}"><i style="background:${l.c}"></i>${l.n} <b>${sh(l.d[hi])}</b></button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lk]");if(b){HID[b.dataset.lk]=!HID[b.dataset.lk];drawChart()}});
+document.addEventListener("change",e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k||t.type!=="number"||!cur.fields)return;const f=cur.fields.find(f=>f.k===k);if(!f)return;let x=parseFloat(t.value);{const[a,b]=rg(f,S[cur.id]);if(isNaN(x))x=a;x=Math.min(b,Math.max(a,x));if(f.snap)x=a+Math.round((x-a)/f.step)*f.step}t.value=x;t.dispatchEvent(new Event("input",{bubbles:true}))});
+const S={};C.forEach(c=>{S[c.id]={};c.fields.forEach(f=>S[c.id][f.k]=f.val)});
+const $=id=>document.getElementById(id);let cur=C[0];
+function buildMenu(){let h="",g="";C.forEach(c=>{if(c.g!==g){if(g)h+="</div>";g=c.g;h+=`<div class="gh">${g} Calculators</div><div class="list">`}h+=`<button data-id="${c.id}" class="${c.id===cur.id&&!isAI()?"on":""}">${c.t}</button>`});$("menu").innerHTML=h+`</div><div class="gh">AI Insights</div><div class="list"><button data-id="ai" class="${isAI()?"on":""}">AI Expense Predictor</button></div>`}
+function fieldHTML(f,v){if(f.ro)return`<div class="fld"><div class="row"><label>${f.label}</label><div class="box ro"><span>${f.val}${f.u}</span></div></div></div>`;if(f.seg)return`<div class="fld"><div class="lb">${f.label}</div><div class="seg" data-seg="${f.k}">${f.seg.map(([l,x])=>`<button data-v="${x}" class="${v[f.k]==x?"on":""}">${l}</button>`).join("")}</div></div>`;
+const pre=f.u==="₹"?"<span>₹</span>":"",suf=f.u!=="₹"?`<span>${f.u}</span>`:"";
+return`<div class="fld"><div class="row"><label>${f.label}</label><div class="box">${pre}<input type="number" inputmode="decimal" data-k="${f.k}" step="${f.step}" value="${v[f.k]}">${suf}</div></div><input type="range" data-k="${f.k}" min="${rg(f,v)[0]}" max="${rg(f,v)[1]}" step="${f.step}" value="${v[f.k]}" style="--p:${pct(f,v[f.k])}%"></div>`}
+const rg=(f,v)=>[typeof f.min==="function"?f.min(v):f.min,typeof f.max==="function"?f.max(v):f.max];
+const pct=(f,x)=>{const[a,b]=rg(f,S[cur.id]);return Math.max(0,Math.min(100,(x-a)/(b-a)*100))};
+function fit(v,skip){cur.fields.forEach(f=>{if(f.seg||f.ro||f.k===skip)return;const[a,b]=rg(f,v);v[f.k]=Math.min(b,Math.max(a,v[f.k]))})}
+function renderForm(){const v=S[cur.id];$("form").innerHTML=cur.fields.filter(f=>!f.show||f.show(v)).map(f=>fieldHTML(f,v)).join("")}
+function update(){const r=cur.fn(S[cur.id]);const[a,b]=r.pie,t=a+b||1,C0=2*Math.PI*46,arc=Math.max(0,b)/t*C0;
+$("donut").innerHTML=`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--c1)" stroke-width="16"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--blue)" stroke-width="16" stroke-dasharray="${arc} ${C0}" transform="rotate(-90 60 60)"/>`;
+$("legend").innerHTML=r.labels[0]?`<span><i style="background:var(--c1)"></i>${r.labels[0]}</span><span><i style="background:var(--blue)"></i>${r.labels[1]}</span>`:"";
+$("res").innerHTML=r.rows.map(([l,x])=>`<div><span>${l}</span><span>${typeof x==="number"?INR(x):x}</span></div>`).join("");chartUpdate();renderPlan()}
+function show(id){document.querySelector("main").classList.toggle("aim",id==="ai");if(id==="ai"){$("title").textContent="AI Expense Predictor";buildMenu();aiInit();$("side").classList.remove("open");$("back").classList.remove("on");return}cur=C.find(c=>c.id===id)||C[0];$("title").textContent=cur.t;$("note").textContent=cur.note||"";buildMenu();renderForm();update();renderInfo();$("side").classList.remove("open");$("back").classList.remove("on")}
+document.addEventListener("input",e=>{const t=e.target;
+const k=t.dataset.k;if(!k)return;const f=cur.fields.find(f=>f.k===k);S[cur.id][k]=parseFloat(t.value)||0;{const b0=JSON.stringify(S[cur.id]);fit(S[cur.id],k);if(JSON.stringify(S[cur.id])!==b0)renderForm()}
+$("form").querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el!==t&&el.type!=="range")el.value=t.value;if(el.type==="range"){if(el!==t)el.value=t.value;el.style.setProperty("--p",pct(f,S[cur.id][k])+"%")}});update()});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+if(t.dataset.id){location.hash=t.dataset.id;return}
+if(t.id==="mbtn"){$("side").classList.add("open");$("back").classList.add("on");return}
+const sg=t.closest("[data-seg]");if(sg){const x=t.dataset.v;S[cur.id][sg.dataset.seg]=isNaN(x)?x:+x;fit(S[cur.id]);renderForm();update()}});
+$("back").onclick=()=>{$("side").classList.remove("open");$("back").classList.remove("on")};
+const ch=$("chart"),mv=e=>{if(!G||!G.x.length)return;const r=ch.getBoundingClientRect(),n=G.x.length,fx=(e.clientX-r.left)/r.width*640;hi=Math.max(0,Math.min(n-1,Math.round((fx-58)/(640-58-14)*(n-1))));drawChart()};
+ch.addEventListener("pointermove",mv);ch.addEventListener("pointerdown",mv);
+function table(){const st=G.st!==false,h=[G.xt,'Amount added this period (₹)',G.la+' (₹)',G.lb+' (₹)',st?'Total value (₹)':'Net (₹)'];return[h,...G.x.map((x,i)=>[G.xf?Math.round(x):x,Math.round(G.a[i]-(i?G.a[i-1]:0)),Math.round(G.a[i]),Math.round(G.b[i]),Math.round(st?G.a[i]+G.b[i]:G.b[i]-G.a[i])])]}
+function summary(){const v=S[cur.id],r=cur.fn(v),inp=cur.fields.filter(f=>!f.show||f.show(v)).map(f=>[f.label,f.seg?(f.seg.find(s=>s[1]==v[f.k])||[v[f.k]])[0]:v[f.k]]);return[[cur.t],[],['Inputs'],...inp,[],['Results'],...r.rows.map(([l,x])=>[l,typeof x==='number'?Math.round(x):x])]}
+async function saveFile(kind){const m=$('exm');let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){}if(!dl)dl={save:async({filename:f,data:d})=>{const u=URL.createObjectURL(new Blob([d],{type:f.endsWith('.csv')?'text/csv;charset=utf-8':'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}};
+const name=cur.id+'-calculator-data';try{if(kind==='xlsx'){if(typeof XLSX==='undefined'){m.textContent='Excel export did not load. Use the Google Sheets (.csv) button instead.';return}const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary()),'Summary');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(table()),'Year-wise data');if(cur.id==='emi')XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(planTable()),'EMI plan');await dl.save({filename:name+'.xlsx',data:XLSX.write(wb,{bookType:'xlsx',type:'array'})})}
+else{const q=a=>a.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');await dl.save({filename:name+'.csv',data:'\ufeff'+q([...summary(),[],...table(),...(cur.id==='emi'?[[],...planTable()]:[])])})}m.textContent='Saved. Open it in Excel, or import it in Google Sheets.'}catch(e){if(!e||e.code!=='declined')m.textContent='Could not save the file: '+((e&&(e.message||e.code))||'unknown error')}}
+$('xl').onclick=()=>saveFile('xlsx');$('cs').onclick=()=>saveFile('csv');
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function planRows(v){const i=v.r/1200,n=v.y*12,e=v.p*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1),d=new Date(),R=[];let y=d.getFullYear(),mo=d.getMonth()+1,bal=v.p;if(mo>11){mo=0;y++}
+for(let k=1;k<=n;k++){const it=bal*i,pp=e-it;bal=k===n?0:bal-pp;R.push({y,m:MN[mo],pp,it,e,bal});mo++;if(mo>11){mo=0;y++}}return R}
+const FL=n=>'₹'+Math.floor(n+1e-9).toLocaleString('en-IN');
+function planTable(){return[['Year','Month','Principal Paid (₹)','Interest Charged (₹)','Total Payment (₹)','Balance (₹)'],...planRows(S.emi).map(r=>[r.y,r.m,Math.floor(1e-9+r.pp),Math.floor(1e-9+r.it),Math.floor(1e-9+r.e),Math.floor(1e-9+r.bal)])]}
+function renderPlan(){const el=$('plan');if(cur.id!=='emi'){el.style.display='none';return}el.style.display='';const R=planRows(S.emi),Y={};R.forEach(r=>(Y[r.y]=Y[r.y]||[]).push(r));
+el.innerHTML='<h3 class="gt">EMI payment plan</h3><p class="note" style="margin:0 0 8px">Month-by-month schedule starting next month. Tap a year to open or close it.</p>'+Object.keys(Y).map((y,j)=>'<details'+(j?'':' open')+'><summary>'+y+'</summary><div class="tw"><table><thead><tr><th>Month</th><th>Principal Paid</th><th>Interest Charged</th><th>Total Payment</th><th>Balance</th></tr></thead><tbody>'+Y[y].map(r=>'<tr><td>'+r.m+'</td><td>'+FL(r.pp)+'</td><td>'+FL(r.it)+'</td><td>'+FL(r.e)+'</td><td>'+FL(r.bal)+'</td></tr>').join('')+'</tbody></table></div></details>').join('')}
+const INFO={
+mf:{a:'Estimates the future value of a one-time mutual fund investment at an expected yearly return.',s:'Mutual fund returns are market-linked, so the rate you enter is an assumption. The amount is treated as invested once and compounded yearly.',y:'India’s first mutual fund came in 1963 (UTI). SEBI was set up in 1992 and issued Mutual Fund Regulations in 1996.',l:['Investment: ₹1,000 to ₹10 crore (₹10,00,00,000).','Return rate: 1–30% a year. Period: 1–40 years.'],f:'Total value = P × (1 + r)^t\nEst. returns = Total value − P\nAbsolute return % = Est. returns ÷ P × 100',u:'Not applicable to a one-time investment. Use the SIP calculator for monthly investing with step-up.',q:[['Is the return guaranteed?','No. Actual returns vary with the market.'],['How is it different from Lumpsum?','The maths is the same for a one-time amount. This page also shows the absolute return %.'],['What if I invest monthly?','Use the SIP calculator.']]},
+sip:{a:'Estimates the future value of investing a fixed amount every month in a market-linked fund. It shows the money you put in, the returns you may earn and the final corpus.',s:'A Systematic Investment Plan (SIP) invests a fixed sum in a mutual fund at regular intervals, usually monthly. Because you buy at many prices, your average cost is smoothed (rupee cost averaging). Mutual funds are regulated by SEBI, and AMFI is the industry body.',y:'UTI launched India’s first mutual fund in 1963. SIPs spread in the 1990s after private mutual funds were allowed in 1993.',l:['Minimum: usually ₹100–₹500 a month, depending on the fund.','Maximum: no regulatory cap; some funds set their own limits and KYC/PAN rules apply.','Period: no fixed tenure. This calculator allows 1–40 years and ₹500–₹10,00,000 a month.','Returns are not guaranteed; 12% is only an assumption.'],f:'i = (1 + annual rate ÷ 100)^(1/12) − 1 (monthly rate), n = years × 12\nFV = P × [((1 + i)^n − 1) ÷ i] × (1 + i)\nInvested = P × n, Returns = FV − Invested\nWith step-up, P rises by the step-up amount (₹) every 12 months and each instalment compounds separately.',u:'Optional. Enter an annual step-up amount in ₹ to raise your monthly SIP every year (a ₹2,500 step-up turns ₹25,000 into ₹27,500 in year 2). Leave it at 0 for a flat SIP.',q:[['Is SIP return guaranteed?','No. Mutual fund returns move with the market. The calculator uses one constant rate for estimation only.'],['SIP or lumpsum?','SIP suits regular income and smooths your entry price; lumpsum suits a large amount you can invest at once. Neither is always better.'],['Can I pause or stop a SIP?','Yes, most funds allow it without penalty, though some schemes charge an exit load on early redemption.'],['What rate should I assume?','Use a conservative figure for the fund category and review it every year.']]},
+lumpsum:{a:'Shows how a one-time investment grows with compounding over time.',s:'A lumpsum is a single investment in a mutual fund, stock or other instrument that compounds until you withdraw it.',y:'Lumpsum investing is as old as mutual funds in India (UTI, 1963).',l:['Minimum: typically ₹500–₹5,000 per fund.','Maximum: no cap in most funds; large amounts may need extra KYC.','This calculator allows ₹5,000–₹10 crore and 1–40 years.'],f:'FV = P × (1 + r)^t\nr = annual rate ÷ 100, t = years\nReturns = FV − P',u:'Not applicable to a one-time investment. Use the SIP calculator for a yearly step-up.',q:[['When is lumpsum better?','When you have surplus cash; many people split it into a few parts to reduce timing risk.'],['How is it compounded?','Once a year in this formula.'],['Are gains taxed?','Yes, as capital gains. Rates change, so check the current rules.']]},
+swp:{a:'Shows how long a corpus lasts when you withdraw a fixed amount every month while the balance keeps earning.',s:'A Systematic Withdrawal Plan (SWP) redeems a fixed amount from a mutual fund each month, giving regular income while the rest stays invested.',y:'SWP is a standard mutual fund facility, the reverse of a SIP. There is no single launch date.',l:['Minimum withdrawal: usually ₹500–₹1,000.','Maximum: no cap, but it cannot exceed the balance.','This calculator: ₹1 lakh–₹10 crore corpus, ₹1,000–₹10 lakh a month, 1–40 years.'],f:'i = (1 + r ÷ 100)^(1/12) − 1\nEach month: Balance = Balance × (1 + i) − Withdrawal\nStops when Balance ≤ 0\nWith step-up, the withdrawal rises by the step-up amount (₹) every 12 months.',u:'Optional. Enter a ₹ amount to raise your monthly withdrawal every year to keep up with inflation. A higher step-up drains the corpus faster.',q:[['How long will my money last?','If you withdraw more than the fund earns, the corpus runs out. The calculator shows when.'],['What is a safe withdrawal rate?','Withdrawing at or below the expected return preserves the corpus. Many planners suggest 4–6% of the corpus a year, but it depends on markets and inflation.'],['Is SWP taxed?','Each withdrawal redeems units, and only the gain portion is taxed as capital gains.']]},
+ssy:{a:'Estimates the maturity value of a Sukanya Samriddhi Yojana account using the latest SSY rate (8.2%), which is fixed here because the government notifies it.',s:'A government savings scheme for a girl child under the Beti Bachao Beti Padhao campaign, offered by post offices and authorised banks. A parent or legal guardian can open it for a girl below 10 years.',y:'Launched on 22 January 2015.',l:['Minimum ₹250 a year; maximum ₹1,50,000 per financial year. The account can be opened for a girl below 10 years of age, from 2015 onwards.','Deposits for 15 years from opening; the account matures 21 years after opening.','Up to 2 accounts per family (3 if twins or triplets are born on the second birth).','Partial withdrawal of up to 50% of the balance is allowed after the girl turns 18, for education.','The interest rate is notified by the government every quarter.'],f:'Years 1–15: Balance = (Balance + Deposit) × (1 + r)\nYears 16–21: Balance = Balance × (1 + r)\nr = annual rate ÷ 100, compounded yearly',u:'Optional. Enter a ₹ amount to add to your yearly deposit each year. The deposit is capped at the ₹1.5 lakh limit.',q:[['Is SSY tax-free?','Under the old tax regime, deposits qualify for 80C and interest and maturity are exempt. The new regime gives no deduction on deposits.'],['What if I miss a deposit?','A small default fee applies, and the account can be revived within the deposit period.'],['Is the calculation exact?','No. The scheme computes interest monthly on the lowest balance. This yearly model can differ slightly.'],['What is the current rate?','It is notified quarterly. Check India Post or your bank. The default here is 8.2%.']]},
+ppf:{a:'Projects the maturity value of a Public Provident Fund account.',s:'PPF is a long-term, government-backed savings scheme with tax benefits, available at post offices and banks.',y:'Introduced in 1968 under the Public Provident Fund Act, 1968.',l:['Minimum ₹500 a year; maximum ₹1,50,000 per financial year.','Tenure is 15 years and can only be extended in blocks of 5 years, so this calculator moves in steps of 5 (15, 20, 25 … 50).','One account per person. Loan from the 3rd to 6th year; partial withdrawal from the 7th year.','The rate is notified quarterly (7.1% since April 2020).','This calculator: 15–50 years.'],f:'Each year: Balance = (Balance + Deposit) × (1 + r)\nr = annual rate ÷ 100\nInvested = Σ deposits, Interest = Balance − Invested',u:'Optional. Enter a ₹ amount to add to your yearly deposit each year. The deposit is capped at the ₹1.5 lakh limit.',q:[['Is PPF tax-free?','Under the old regime, deposits get 80C and interest and maturity are exempt (EEE). The new regime gives no deduction on deposits.'],['Can I deposit after 15 years?','Yes, by extending the account in 5-year blocks.'],['Why deposit before the 5th?','Interest is computed on the lowest balance between the 5th and month-end, so early deposits earn for that month.']]},
+epf:{a:'Projects your Employees’ Provident Fund corpus at retirement.',s:'EPF is mandatory retirement saving for salaried staff, run by EPFO. You pay 12% of basic + DA; your employer pays 12%, of which 3.67% goes to EPF and 8.33% to the pension scheme (EPS).',y:'Employees’ Provident Funds and Miscellaneous Provisions Act, 1952.',l:['Contribution: 12% of basic + DA from each side; the EPS share uses a ₹15,000 wage ceiling.','Full withdrawal at retirement (58) or after 2 months of unemployment; partial advances allowed.','The rate is declared yearly by EPFO (8.25% for 2025-26).','Interest on employee contributions above ₹2.5 lakh a year is taxable.','This calculator: basic ₹5,000–₹5 lakh a month, current age 18–57, retirement age 58–60 (full withdrawal at 58). The rate is fixed at the declared 8.25%.'],f:'Employee = 12% × Basic. Employer to EPF = 12% × Basic − 8.33% × min(Basic, 15,000)\nInterest each month = Balance × r ÷ 12 ÷ 100, added to the balance at year-end\nBasic rises by your annual increase % every year',u:'EPF has its own built-in option: set the Annual salary increase, which raises contributions every year.',q:[['Does the employer’s full 12% go to EPF?','No. 8.33% goes to EPS (pension) and 3.67% to EPF.'],['Is EPF interest taxable?','Mostly tax-free, except interest on contributions above the yearly limit.'],['Can I withdraw before retirement?','Partly, for approved needs. Full withdrawal is allowed after 2 months of unemployment.']]},
+fd:{a:'Calculates the maturity value of a fixed deposit with quarterly compounding.',s:'A fixed deposit (FD) is a lump sum kept with a bank, NBFC or post office for a fixed tenure at a fixed rate.',y:'No single launch year. FDs are a long-standing bank product.',l:['Minimum usually ₹1,000–₹10,000; no maximum, but DICGC insures bank deposits only up to ₹5 lakh per depositor per bank.','Tenure usually 7 days to 10 years. A tax-saver FD has a 5-year lock-in (80C, old regime, up to ₹1.5 lakh).','TDS applies when bank interest passes ₹40,000 a year (₹50,000 for seniors).','This calculator: ₹1,000–₹10 crore, 1–10 years (the longest tenure banks offer), rate 3–10%. Default rate 6.5%.'],f:'A = P × (1 + r ÷ 4)^(4t)  (quarterly compounding)\nr = annual rate ÷ 100, t = years\nInterest = A − P',u:'Not applicable to a one-time deposit. Use the RD calculator for monthly deposits with step-up.',q:[['Is FD interest taxable?','Yes. It is added to your income and taxed at your slab rate.'],['Cumulative or payout FD?','Cumulative reinvests the interest (as modelled here). Payout pays it out regularly.'],['Can I withdraw early?','Usually, with a penalty on the interest rate.']]},
+rd:{a:'Calculates the maturity value of a recurring deposit with quarterly compounding.',s:'A recurring deposit (RD) lets you deposit a fixed amount every month for a chosen tenure at a fixed rate, at banks and post offices.',y:'No single launch year. The Post Office RD is a long-standing small-savings scheme.',l:['Minimum ₹100 a month; no upper limit.','Bank tenure 6 months to 10 years; Post Office RD runs for 5 years.','Interest is compounded quarterly.','This calculator: ₹500–₹10 lakh a month, 6–120 months (switch to years for 1–10 years), rate 3–10%. Default rate 6.5%.'],f:'Maturity = Σ P × (1 + r ÷ 4)^(4 × months remaining ÷ 12), for each deposit\nInterest = Maturity − Total deposits\nWith step-up, P rises by the step-up amount (₹) each year.',u:'Optional. Enter a ₹ amount added to the monthly deposit every year. Banks rarely let you change an RD amount, so treat this as a planning tool, for example opening a bigger RD each year.',q:[['RD or SIP?','RD gives a fixed, lower return. SIP is market-linked and can earn more or less.'],['What if I miss an instalment?','A small penalty applies per ₹100 of delayed deposit.'],['Is RD interest taxable?','Yes, as income, with TDS limits similar to FDs.']]},
+emi:{a:'Calculates your monthly EMI, total interest and how the loan is repaid over time.',s:'An Equated Monthly Instalment (EMI) is a fixed monthly payment that repays the loan principal plus interest over the tenure.',y:'No single launch year. EMIs are standard in retail lending.',l:['Loan size depends on your income and credit score, set by the lender.','Typical tenure: home loan up to 30 years, car loan 5–7 years, personal loan 1–5 years.','This calculator sets limits by loan type: Home up to 30 years (5–15%), Car 7 years (5–20%), Personal 5 years (8–30%), Education 15 years (5–16%). The payment plan under the graph starts next month.','Processing fees and insurance are not included.'],f:'EMI = P × i × (1 + i)^n ÷ [(1 + i)^n − 1]\ni = annual rate ÷ 12 ÷ 100, n = years × 12\nTotal interest = EMI × n − P',u:'Not applicable as an investment step-up. To cut interest, make part-prepayments with your lender.',q:[['Fixed or floating rate?','With a floating rate, your EMI or tenure can change when rates change.'],['How can I reduce interest?','Make part-prepayments or choose a shorter tenure.'],['Why is early interest so high?','Interest is charged on the outstanding balance, which is largest at the start. The graph shows this.']]}};
+function renderInfo(){const d=INFO[cur.id];$('info').innerHTML='<h4>About this calculator</h4><p>'+d.a+'</p><h4>About the scheme</h4><p>'+d.s+'</p><h4>Year started</h4><p>'+d.y+'</p><h4>Amount and time limits</h4><ul>'+d.l.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>Formula used</h4><code>'+d.f+'</code><h4>Step-up option</h4><p>'+d.u+'</p><h4>FAQs</h4>'+d.q.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}
+/* ===== FinC AI module: Linear Regression (pure JS, runs in the browser) ===== */
+const isAI=()=>location.hash==="#ai";
+const CATS=["Rent","Food","Transport","Shopping","Entertainment","Bills"],DISC=["Food","Shopping","Entertainment"];
+const rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+const nk=(k,h)=>{let y=+k.slice(0,4),m=+k.slice(5,7)-1+h;y+=Math.floor(m/12);m%=12;return y+"-"+String(m+1).padStart(2,"0")};
+const ml=k=>MN[+k.slice(5,7)-1]+" '"+k.slice(2,4);
+const sea=m=>[Math.sin(2*Math.PI*m/12),Math.cos(2*Math.PI*m/12)];
+/* ---- data ---- */
+const AI={m:null},DR=/food|dining|shop|entertain|travel|restaurant|movie|grocer|leisure|fun|cloth|trip|cafe|swiggy|zomato/i,MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function pdate(s){s=String(s).trim();let m;
+if(m=s.match(/^(\d{4})[-\/.](\d{1,2})/))return+m[2]>=1&&+m[2]<=12?m[1]+"-"+m[2].padStart(2,"0"):null;
+if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;const mm=b>12?a:b;return mm>=1&&mm<=12?y+"-"+String(mm).padStart(2,"0"):null}
+if(m=s.match(/^(?:\d{1,2}[ -])?([A-Za-z]{3})[a-z]*[ ,\-']*(\d{2,4})/)){const q=MON[m[1].toLowerCase()];let y=+m[2];if(!q)return null;if(y<100)y+=2000;return y+"-"+String(q).padStart(2,"0")}return null}
+const pn=s=>{const v=parseFloat(String(s).replace(/Rs\.?|INR|[₹$,\s]/gi,"").replace(/^\((.*)\)$/,"-$1"));return isNaN(v)?null:v};
+const sp=(l,d)=>{const o=[];let c="",q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===d&&!q){o.push(c);c=""}else c+=ch}o.push(c);return o.map(x=>x.trim())};
+function aiParse(t){const L=t.replace(/^\ufeff/,"").split(/\r?\n/).filter(l=>l.trim());if(L.length<2)return{m:[],info:"The file has no data rows."};
+const d=[",",";","\t","|"].map(x=>[x,L[0].split(x).length]).sort((a,b)=>b[1]-a[1])[0][0],R=L.map(l=>sp(l,d)),hasH=!R[0].some(c=>pdate(c)),H=hasH?R[0]:R[0].map((_,i)=>"Column "+(i+1)),rows=hasH?R.slice(1):R,smp=rows.slice(0,50),nc=H.length;
+const good=(i,f)=>smp.filter(r=>r[i]!==undefined&&r[i]!==""&&f(r[i])).length>=smp.length*.7;
+let di=H.findIndex((h,i)=>/date|month|period|time|day/i.test(h)&&good(i,x=>pdate(x)));if(di<0)di=[...Array(nc).keys()].find(i=>good(i,x=>pdate(x)));
+if(di===undefined||di<0)return{m:[],info:"Could not find a date or month column."};
+const num=[...Array(nc).keys()].filter(i=>i!==di&&good(i,x=>pn(x)!==null)),txt=[...Array(nc).keys()].filter(i=>i!==di&&!num.includes(i));
+const named=num.filter(i=>/amount|expense|spend|debit|withdraw|cost|price|paid/i.test(H[i]));let ai=named.length?named[0]:num.length===1?num[0]:-1,wide=[];
+if(ai<0){wide=num.filter(i=>!/total|sum|balance|income|salary|credit|deposit/i.test(H[i]));if(!wide.length&&num.length)ai=num[0]}
+if(ai<0&&!wide.length)return{m:[],info:"Could not find an amount column."};
+const ci=wide.length?-1:(txt.find(i=>/categ|type|head|group|merchant|desc|item|name|payee/i.test(H[i]))??txt[0]??-1),M={};let cnt=0;
+const neg=ai>=0&&rows.some(r=>pn(r[ai])<0),pos=ai>=0&&rows.some(r=>pn(r[ai])>0);
+rows.forEach(r=>{const k=pdate(r[di]);if(!k)return;const put=(c,v)=>{if(v===null||v===0||(neg&&pos&&v>0))return;M[k]=M[k]||{};M[k][c]=(M[k][c]||0)+Math.abs(v);cnt++};
+if(wide.length)wide.forEach(i=>put(H[i],pn(r[i])));else put(ci>=0&&r[ci]?r[ci]:"Expenses",pn(r[ai]))});
+const m=Object.keys(M).sort().map(k=>({k,c:M[k],t:Object.values(M[k]).reduce((a,b)=>a+b,0)}));
+return{m,info:`Detected: date = "${H[di]}", ${wide.length?"categories = "+wide.map(i=>'"'+H[i]+'"').join(", "):'amount = "'+H[ai]+'", category = '+(ci>=0?'"'+H[ci]+'"':"none (all treated as Expenses)")}. ${cnt} entries across ${m.length} months${m.length?" ("+ml(m[0].k)+" to "+ml(m[m.length-1].k)+")":""}.`}}
+/* ---- Linear Regression (ordinary least squares, normal equations + tiny ridge) ---- */
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+function ols(X,y,lam=1e-3){const n=X[0].length+1,A=Array.from({length:n},()=>Array(n).fill(0)),b=Array(n).fill(0);X.forEach((r,k)=>{const x=[1,...r];for(let i=0;i<n;i++){b[i]+=x[i]*y[k];for(let j=0;j<n;j++)A[i][j]+=x[i]*x[j]}});for(let i=1;i<n;i++)A[i][i]+=lam;return solve(A,b)}
+const lrp=(w,x)=>w[0]+x.reduce((s,v,j)=>s+v*w[j+1],0);
+/* ---- chart ---- */
+function aiChart(a,f,fc,lb,bud){const W=640,H=250,L=54,R=10,T0=10,B=26,N=a.length+fc.length,all=[...a,...f.filter(x=>x!=null),...fc,bud],mx=Math.max(...all)*1.06,mn=Math.min(...all)*.9,X=i=>L+i/(N-1)*(W-L-R),Y=v=>T0+(1-(v-mn)/(mx-mn))*(H-T0-B),P=(r,o)=>r.map((v,i)=>v==null?"":X(i+o)+","+Y(v)).filter(Boolean).join(" ");
+let s="";for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--sep)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${sh(v)}</text>`}
+for(let i=0;i<N;i+=Math.ceil(N/7))s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${lb[i]}</text>`;
+s+=`<line x1="${L}" x2="${W-R}" y1="${Y(bud)}" y2="${Y(bud)}" stroke="#ff3b30" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(bud)-5}" text-anchor="end" style="fill:#ff3b30">Budget</text>`;
+s+=`<polyline points="${P(f,0)}" fill="none" stroke="#34c759" stroke-width="2"/><polyline points="${P(a,0)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/><polyline points="${P([a[a.length-1],...fc],a.length-1)}" fill="none" stroke="#ff9f0a" stroke-width="3" stroke-dasharray="6 4"/>`;
+return`<svg class="aisvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${s}</svg>`}
+function aiDonut(CF,sv,inc){const col=["#007aff","#ff9f0a","#34c759","#af52de","#ff3b30","#5ac8fa","#ffcc00","#8e8e93"],seg=[...CF.map(r=>[r.c,r.p]),["Savings",Math.max(0,sv)]].filter(x=>x[1]>0),tot=seg.reduce((a,b)=>a+b[1],0)||1,C0=2*Math.PI*46;let off=0,arcs="",lg="";
+seg.forEach(([n,v],i)=>{const c=n==="Savings"?"#30d158":col[i%col.length],l=v/tot*C0;arcs+=`<circle cx="60" cy="60" r="46" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${l} ${C0-l}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=l;lg+=`<span><i style="background:${c}"></i>${n} ${(v/tot*100).toFixed(0)}%</span>`});
+return`<div class="chart"><svg class="donut" viewBox="0 0 120 120">${arcs}<text x="60" y="58" text-anchor="middle" style="font-size:9px;fill:var(--tx2)">Salary</text><text x="60" y="70" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--tx)">${sh(inc)}</text></svg><div class="legend">${lg}</div></div>`}
+function aiBars(C){const W=640,H=240,L=54,R=10,T0=10,B=34,mx=Math.max(...C.flatMap(r=>[r.l,r.p]),1)*1.1,Y=v=>T0+(1-v/mx)*(H-T0-B),g=(W-L-R)/C.length,bw=Math.min(34,g/3);let s="";
+for(let k=0;k<=4;k++){const y=Y(mx*k/4);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--sep)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${sh(mx*k/4)}</text>`}
+C.forEach((r,i)=>{const x=L+g*i+g/2;s+=`<rect x="${x-bw-2}" y="${Y(r.l)}" width="${bw}" height="${H-B-Y(r.l)}" rx="4" fill="var(--blue)"/><rect x="${x+2}" y="${Y(r.p)}" width="${bw}" height="${H-B-Y(r.p)}" rx="4" fill="#ff9f0a"/><text x="${x}" y="${H-14}" text-anchor="middle">${r.c.length>9?r.c.slice(0,8)+"…":r.c}</text>`});
+return`<svg class="aisvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${s}</svg>`}
+/* ---- run everything ---- */
+const pill=(t,c)=>`<span style="background:${c};color:#fff;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:600">${t}</span>`;
+const rr=(l,v)=>`<div><span>${l}</span><span>${v}</span></div>`;
+function aiRun(){const D=AI.m||[],n=D.length,o=$("aiOut");
+if(n<12){o.innerHTML=`<div class="card"><p class="note" style="margin:0">${n?"Need at least 12 months of data. Found "+n+".":"Upload a CSV first."} Format: date,category,amount (e.g. 2025-03-14,Food,450).</p></div>`;return}
+const inc=+$("aiInc").value||0;if(!inc){o.innerHTML=`<div class="card"><p class="note" style="margin:0">Enter your monthly salary in step 1 first.</p></div>`;return}const ml3=(T0=>T0.slice(-3).reduce((a,b)=>a+b,0)/3)(D.map(x=>x.t)),T=D.map(x=>x.t),mo=D.map(x=>+x.k.slice(5,7)-1);let bud=+$("aiBud").value;
+if(!bud){o.innerHTML=`<div class="card"><p class="note" style="margin:0">Enter your monthly budget in step 1 first.</p></div>`;return}
+const hold=Math.max(8,Math.round(n*.3)),split=n-hold;
+/* Model 1: Linear Regression -> next-month total expense */
+const fl=(i,lag,m)=>[i/10,lag/1000,...sea(m)],fx=i=>fl(i,T[i-1],mo[i]);
+const tr=[],te=[];for(let i=1;i<n;i++)(i<split?tr:te).push(i);
+const w1=ols(tr.map(fx),tr.map(i=>T[i]/1000)),pt=te.map(i=>lrp(w1,fx(i))*1000),ac=te.map(i=>T[i]),mu=ac.reduce((a,b)=>a+b,0)/ac.length;
+const mae=ac.reduce((s,v,i)=>s+Math.abs(v-pt[i]),0)/ac.length,mape=ac.reduce((s,v,i)=>s+Math.abs(v-pt[i])/v,0)/ac.length*100,r2=1-ac.reduce((s,v,i)=>s+(v-pt[i])**2,0)/(ac.reduce((s,v)=>s+(v-mu)**2,0)||1);
+const nv=te.reduce((q,i)=>q+Math.abs(T[i]-T[i-1]),0)/te.length,all=[];for(let i=1;i<n;i++)all.push(i);const w=ols(all.map(fx),all.map(i=>T[i]/1000));
+const fit=[null,...all.map(i=>lrp(w,fx(i))*1000)],fc=[];let lag=T[n-1];for(let h=1;h<=3;h++){const p=lrp(w,fl(n-1+h,lag,(mo[n-1]+h)%12))*1000;fc.push(p);lag=p}
+/* per-category forecast (LR on trend + seasonality) */
+const cats=[...new Set(D.flatMap(x=>Object.keys(x.c)))],CF=cats.map(c=>{const s=D.map(x=>x.c[c]||0),X=s.map((_,i)=>[i/10,...sea(mo[i])]),wc=ols(X,s.map(v=>v/1000)),p=Math.max(0,lrp(wc,[n/10,...sea((mo[n-1]+1)%12)])*1000),l=s[n-1];return{c,l,p,ch:l?(p-l)/l*100:0}});
+/* advice */
+const nxt=fc[0],sv=inc-nxt,top=[...CF].sort((a,b)=>b.p-b.l-(a.p-a.l))[0],adv=[`Predicted ${ml(nk(D[n-1].k,1))} spending is ${INR(nxt)} (${nxt>bud?"above":"within"} your ${INR(bud)} budget).`,`Your last 3 months averaged ${INR(ml3)}, which is ${(ml3/inc*100).toFixed(0)}% of your salary.`,inc?`Expected savings: ${INR(sv)} (${(sv/inc*100).toFixed(0)}% of income).`:"",top&&top.p>top.l?`${top.c} is expected to rise the most (+${INR(top.p-top.l)}). Review it first.`:""].filter(Boolean);
+const k0=Math.max(0,n-24),labs=[...D.slice(k0).map(x=>ml(x.k)),...[1,2,3].map(h=>ml(nk(D[n-1].k,h)))];
+o.innerHTML=`<div class="card gc"><h3 class="gt">Smart insights</h3><ul style="margin:0;padding-left:20px;line-height:1.6">${adv.map(a=>"<li>"+a+"</li>").join("")}</ul></div>
+<div class="card gc"><h3 class="gt">Linear Regression: expense forecast</h3><div class="res">${[1,2,3].map(h=>rr(ml(nk(D[n-1].k,h)),INR(fc[h-1]))).join("")}${rr("Test R²",r2.toFixed(2))}${rr("Test MAE",INR(mae))}${rr("Test MAPE",mape.toFixed(1)+"%")}${rr("Naive MAE (repeat last month)",INR(nv))}${rr("Trend per month",(w[1]*100>=0?"+":"")+INR(w[1]*100))}${rr("Effect of +₹1,000 last month",(w[2]>=0?"+":"")+INR(w[2]*1000))}</div>
+<div class="card gc"><h3 class="gt">Actual vs predicted total spending</h3><div class="legend"><span><i style="background:var(--blue)"></i>Actual</span><span><i style="background:#34c759"></i>Model fit</span><span><i style="background:#ff9f0a"></i>Forecast</span></div>${aiChart(T.slice(k0),fit.slice(k0),fc,labs,bud)}</div>
+<div class="card gc"><h3 class="gt">Category chart: last month vs predicted</h3><div class="legend"><span><i style="background:var(--blue)"></i>Last month</span><span><i style="background:#ff9f0a"></i>Predicted</span></div>${aiBars(CF)}</div>
+<div class="card gc"><h3 class="gt">Where your salary goes next month (predicted)</h3>${aiDonut(CF,sv,inc)}</div>
+<div class="card gc plan"><h3 class="gt">Next-month forecast by category</h3><div class="tw"><table><thead><tr><th>Category</th><th>Last month</th><th>Predicted</th><th>Change</th></tr></thead><tbody>${CF.map(r=>`<tr><td>${r.c}</td><td>${INR(r.l)}</td><td>${INR(r.p)}</td><td style="color:${r.ch>5?"#ff3b30":r.ch<-5?"#34c759":"var(--tx2)"}">${r.ch>=0?"+":""}${r.ch.toFixed(1)}%</td></tr>`).join("")}</tbody></table></div></div>`}
+function aiInit(){const a=$("ai");if(a.dataset.b)return;a.dataset.b=1;
+a.innerHTML=`<div class="card"><h3 class="gt">Step 1 · Your salary &amp; monthly budget</h3><div class="row"><label>Monthly salary (take-home)</label><div class="box"><span>₹</span><input id="aiInc" type="number" inputmode="decimal" placeholder="e.g. 60000"></div></div><div class="row" style="margin:0"><label>Monthly budget limit</label><div class="box"><span>₹</span><input id="aiBud" type="number" inputmode="decimal" placeholder="e.g. 40000"></div></div></div>
+<div class="card gc"><h3 class="gt">Step 2 · Upload your monthly expenses (CSV)</h3><p class="note" style="margin:0 0 10px">Works with different files: columns can be date + category + amount, a bank-statement export, or a month-by-category table. Dates like 2025-03-14, 14/03/2025 or Mar 2025 are all read. At least 12 months give the best results.</p><button class="add alt" id="aiUp" disabled>Choose CSV file</button><input type="file" id="aiFile" accept=".csv,.txt,text/csv" hidden><p class="note" id="aiSt">Enter your salary and monthly budget to unlock the upload.</p></div>
+<div class="card gc"><h3 class="gt">Step 3 · Train model &amp; predict</h3><p class="note" style="margin:0 0 10px">Trains the Linear Regression model on your CSV, then shows the forecast, graphs and charts below.</p><button class="add" id="aiGo" disabled>Train model &amp; predict</button></div>
+<div id="aiOut"></div>
+<div class="card gc inf"><h4>How the models work</h4><p><b>Linear Regression</b> fits next month’s total spend as a weighted sum of a time trend, last month’s spend and month-of-year seasonality (sin/cos), solved with the normal equations. It is checked on the last ~30% of months, which the model never saw during training.</p><p class="note">The model is written from scratch in JavaScript and run on your device. Nothing is uploaded. Forecasts are estimates, not financial advice.</p></div>`;
+const aiGate=()=>{const ok=+$("aiInc").value>0&&+$("aiBud").value>0;$("aiUp").disabled=!ok;if(!AI.m)$("aiSt").textContent=ok?"Now choose your expenses CSV.":"Enter your salary and monthly budget to unlock the upload."};$("aiInc").oninput=aiGate;$("aiBud").oninput=aiGate;
+$("aiUp").onclick=()=>$("aiFile").click();$("aiGo").onclick=aiRun;
+$("aiFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=aiParse(await f.text());AI.m=r.m;$("aiOut").innerHTML="";$("aiGo").disabled=r.m.length<12;
+$("aiSt").textContent=f.name+" · "+r.info+(r.m.length&&r.m.length<12?" Need at least 12 months to train.":r.m.length?" Press Train to continue.":"");e.target.value=""}}
+
+const route=()=>show(location.hash.slice(1));
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
